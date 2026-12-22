@@ -7,7 +7,6 @@
         zmk,physical-layout = &physical_layout0;
     };
 
-    /* Official SplitKB Kyria Rev 2.1 Left-Half Matrix Transform */
     default_transform: keymap_transform_0 {
         compatible = "zmk,matrix-transform";
         columns = <8>;
@@ -21,7 +20,6 @@
         >;
     };
 
-    /* Physical Layout for ZMK Studio */
     physical_layout0: physical_layout_0 {
         compatible = "zmk,physical-layout";
         display-name = "Kyria Left Handwire";
