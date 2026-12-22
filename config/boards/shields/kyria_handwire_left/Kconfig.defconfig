@@ -1,6 +1,6 @@
 if SHIELD_KYRIA_HANDWIRE_LEFT
 
 config ZMK_KEYBOARD_NAME
-    default "Kyria Left"
+    default "MK_Kyria_L"
 
 endif
