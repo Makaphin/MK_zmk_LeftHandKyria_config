@@ -3,7 +3,17 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/pointing.h>
 
+
 / {
+    behaviors {
+        inc_dec_msc: behavior_sensor_rotate_msc {
+            compatible = "zmk,behavior-sensor-rotate-var";
+            #sensor-binding-cells = <2>;
+            bindings = <&msc>, <&msc>;
+            tap-ms = <20>;
+        };
+    };
+
     macros {
         /* VIA MACRO(0): Ctrl+Shift+Alt+Up */
         macro_0: macro_0 {
