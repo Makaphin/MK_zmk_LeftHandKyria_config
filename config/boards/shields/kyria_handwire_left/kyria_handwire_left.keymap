@@ -59,7 +59,7 @@
             bindings = <
                 &kp ESC &kp N1   &kp N2     &kp N3        &kp N4    &kp N5
                 &trans  &kp LEFT &kp DOWN   &kp UP        &kp RIGHT &kp PSCRN
-                &trans  &kp LALT &kp C_BACK &kp C_FORWARD &kp TAB   &macro_via
+                &trans  &kp LALT &kp C_AC_BACK &kp C_AC_FORWARD &kp TAB   &macro_via
                                                                     &kp CAPS &mo 4
                         &trans   &trans     &trans        &trans    &trans
             >;
