@@ -14,28 +14,32 @@
         };
     };
 
-    macros {
-        /* VIA MACRO(0): Ctrl+Shift+Alt+Up */
-        macro_0: macro_0 {
+  macros {
+        /* CSP Export: Alt -> f -> r -> r -> Enter -> p */
+        csp_export: csp_export {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
+            wait-ms = <40>;
+            tap-ms = <40>;
             bindings
-                = <&macro_press &kp LCTRL &kp LSHFT &kp LALT>
-                , <&macro_tap &kp UP>
-                , <&macro_release &kp LCTRL &kp LSHFT &kp LALT>
+                = <&macro_tap &kp LALT>
+                , <&macro_wait_time 60>
+                , <&macro_tap &kp F &kp R &kp R &kp RET>
+                , <&macro_wait_time 100>
+                , <&macro_tap &kp P>
                 ;
         };
 
-        /* VIA MACRO(2): RGUI + "via" + Enter */
-        macro_via: macro_via {
+        /* CSP Crop: Alt -> e -> z */
+        csp_crop: csp_crop {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            wait-ms = <30>;
-            tap-ms = <30>;
+            wait-ms = <40>;
+            tap-ms = <40>;
             bindings
-                = <&macro_tap &kp RGUI>
-                , <&macro_wait_time 150>
-                , <&macro_tap &kp V &kp I &kp A &kp RET>
+                = <&macro_tap &kp LALT>
+                , <&macro_wait_time 60>
+                , <&macro_tap &kp E &kp Z>
                 ;
         };
     };
