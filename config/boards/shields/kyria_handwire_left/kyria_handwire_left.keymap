@@ -7,7 +7,6 @@
 
 / {
     behaviors {
-        /* Direct 0-cell sensor rotate for reliable mouse wheel scrolling */
         scroll_up_down: behavior_sensor_rotate_mouse_wheel {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
