@@ -11,10 +11,16 @@
             compatible = "zmk,behavior-sensor-rotate-var";
             #sensor-binding-cells = <2>;
             bindings = <&msc>, <&msc>;
-            tap-ms = <100>;
+            tap-ms = <40>;
         };
     };
 
+    /* Remove acceleration delay so single encoder clicks scroll immediately */
+    &msc {
+        time-to-max-speed-ms = <0>;
+        acceleration-exponent = <0>;
+    };  
+    
   macros {
         /* CSP Export: Alt -> f -> r -> r -> Enter -> p */
         csp_export: csp_export {
@@ -78,7 +84,7 @@
                                                                     &trans &trans
                         &studio_unlock   &trans     &trans        &trans    &trans
             >;
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+            sensor-bindings = <&inc_dec_msc MOVE_Y(-30) MOVE_Y(30)>;
         };
 
     
