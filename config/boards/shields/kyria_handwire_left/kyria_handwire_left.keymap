@@ -77,8 +77,8 @@
                 &trans  &kp LEFT &kp DOWN      &kp UP           &kp RIGHT &kp PSCRN
                 &trans  &kp LALT &kp C_AC_BACK &kp C_AC_FORWARD &kp TAB   &trans
                                                                           &trans &trans
-                        &trans   &trans        &trans           &trans    &trans
-            >;
+                        &studio_unlock   &trans        &trans           &trans    &trans
+            >; 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
         };
 
