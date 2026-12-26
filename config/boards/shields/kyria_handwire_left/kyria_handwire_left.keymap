@@ -64,7 +64,7 @@
                 &kp TAB   &kp Q &kp W &kp E &kp R &kp T
                 &kp LSHFT &kp A &kp S &kp D &kp F &kp G
                 &kp LCTRL &kp Z &kp X &kp C &kp V &kp B
-                                                  &kp F13 &kp F14
+                                                  &csp_crop &csp_export
                           &none &kp LGUI &mo 1 &kp RET &kp SPACE
             >;
             sensor-bindings = <&scroll_up_down>;
@@ -75,8 +75,8 @@
             bindings = <
                 &kp ESC &kp N1   &kp N2        &kp N3           &kp N4    &kp N5
                 &trans  &kp LEFT &kp DOWN      &kp UP           &kp RIGHT &kp PSCRN
-                &trans  &kp LALT &kp C_AC_BACK &kp C_AC_FORWARD &kp TAB   &csp_export
-                                                                          &kp CAPS &mo 4
+                &trans  &kp LALT &kp C_AC_BACK &kp C_AC_FORWARD &kp TAB   &trans
+                                                                          &trans &trans
                         &trans   &trans        &trans           &trans    &trans
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
