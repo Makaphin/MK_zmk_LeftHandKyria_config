@@ -7,6 +7,7 @@
 
 / {
     behaviors {
+        /* Direct 0-cell sensor rotate for reliable mouse wheel scrolling */
         scroll_up_down: behavior_sensor_rotate_mouse_wheel {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
@@ -15,10 +16,7 @@
         };
     };
 
-
-
-    
-  macros {
+    macros {
         /* CSP Export: Alt -> f -> r -> r -> Enter -> p */
         csp_export: csp_export {
             compatible = "zmk,behavior-macro";
@@ -66,34 +64,28 @@
                 &kp TAB   &kp Q &kp W &kp E &kp R &kp T
                 &kp LSHFT &kp A &kp S &kp D &kp F &kp G
                 &kp LCTRL &kp Z &kp X &kp C &kp V &kp B
-                                                  &csp_export &csp_crop
+                                                  &kp F13 &kp F14
                           &none &kp LGUI &mo 1 &kp RET &kp SPACE
             >;
-             sensor-bindings = <&scroll_up_down>;>;
+            sensor-bindings = <&scroll_up_down>;
         };
 
         /* Layer 1: Nav / Numbers / Media */
         nav_num_layer {
             bindings = <
-                &kp ESC &kp N1   &kp N2     &kp N3        &kp N4    &kp N5
-                &trans  &kp LEFT &kp DOWN   &kp UP        &kp RIGHT &kp PSCRN
-                &trans  &kp LALT &kp C_AC_BACK &kp C_AC_FORWARD &kp TAB   &trans
-                                                                    &trans &trans
-                        &studio_unlock   &trans     &trans        &trans    &trans
+                &kp ESC &kp N1   &kp N2        &kp N3           &kp N4    &kp N5
+                &trans  &kp LEFT &kp DOWN      &kp UP           &kp RIGHT &kp PSCRN
+                &trans  &kp LALT &kp C_AC_BACK &kp C_AC_FORWARD &kp TAB   &csp_export
+                                                                          &kp CAPS &mo 4
+                        &trans   &trans        &trans           &trans    &trans
             >;
-            sensor-bindings = <&inc_dec_msc MOVE_Y(-30) MOVE_Y(30)>;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
         };
 
-    
-
-
+        
+        
         /* Reserved extra layers for ZMK Studio */
         extra1 { status = "reserved"; };
         extra2 { status = "reserved"; };
     };
 };
-    /* Remove acceleration delay so single encoder clicks scroll immediately */
-    &msc {
-        time-to-max-speed-ms = <0>;
-        acceleration-exponent = <0>;
-    };  
