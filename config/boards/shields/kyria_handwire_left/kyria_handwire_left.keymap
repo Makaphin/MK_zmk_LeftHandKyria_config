@@ -15,11 +15,8 @@
         };
     };
 
-    /* Remove acceleration delay so single encoder clicks scroll immediately */
-    &msc {
-        time-to-max-speed-ms = <0>;
-        acceleration-exponent = <0>;
-    };  
+
+
     
   macros {
         /* CSP Export: Alt -> f -> r -> r -> Enter -> p */
@@ -95,3 +92,8 @@
         extra2 { status = "reserved"; };
     };
 };
+    /* Remove acceleration delay so single encoder clicks scroll immediately */
+    &msc {
+        time-to-max-speed-ms = <0>;
+        acceleration-exponent = <0>;
+    };  
